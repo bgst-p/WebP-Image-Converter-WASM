@@ -1,7 +1,8 @@
 # 🖼️ WebP Image Converter
-Demo: https://webpimageconverterwasm.netlify.app/
-<br>
+
 A fast, privacy-first batch image converter built to run **100% in your browser** using **WebAssembly (WASM)** and **Web Workers**. Convert JPG, PNG, AVIF, and WebP images into optimized WebP files instantly without ever uploading your files to a server.
+<br><br>
+Demo: https://webpimageconverterwasm.netlify.app/
 
 ## ✨ Features
 

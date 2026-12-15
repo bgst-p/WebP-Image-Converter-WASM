@@ -1,10 +1,12 @@
-# 🖼️ WebP Image Converter
+# WebP Image Converter
 
 A fast, privacy-first batch image converter built to run **100% in your browser** using **WebAssembly (WASM)** and **Web Workers**. Convert JPG, PNG, AVIF, and WebP images into optimized WebP files instantly without ever uploading your files to a server.
 <br><br>
-Demo: https://webpimageconverterwasm.netlify.app/
+Demo: 
+**Live Demo:** [webpimageconverterwasm.netlify.app](https://webpimageconverterwasm.netlify.app/)
+---
 
-## ✨ Features
+## Features
 
 - **100% Client-Side & Private:** All image decoding, resizing, and WebP encoding happen locally on your device. Zero server uploads and zero cloud file-size limits.
 - **Native-Speed WebAssembly Engine:** Powered by [`@jsquash/webp`](https://www.npmjs.com/package/@jsquash/webp) (Google's `libwebp` compiled to WASM) for consistent, high-efficiency compression across all modern browsers—including Safari/iOS.
@@ -16,7 +18,7 @@ Demo: https://webpimageconverterwasm.netlify.app/
   - **Custom Dimensions (px):** Specify width and/or height with quick presets (`HD 1280px`, `FHD 1920px`), optional **aspect-ratio locking**, and **upscale protection** to prevent smaller images from being enlarged.
 - **Batch Processing & ZIP Download:** Drag and drop multiple images at once, reprocess them whenever settings change, and download files individually or bundled together into a single `.ZIP` archive via [`fflate`](https://www.npmjs.com/package/fflate).
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **Framework:** [SvelteKit](https://svelte.dev/) (Svelte 5 Runes) + TypeScript
 - **Styling:** [Tailwind CSS](https://tailwindcss.com/)
@@ -24,7 +26,7 @@ Demo: https://webpimageconverterwasm.netlify.app/
 - **ZIP Archiver:** [`fflate`](https://github.com/101arrowz/fflate)
 - **Concurrency:** Web Workers API + `OffscreenCanvas`
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 Webp-Converter/
@@ -43,7 +45,7 @@ Webp-Converter/
 └── package.json
 ```
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -79,7 +81,7 @@ npm run build
 
 > **Static Hosting Tip:** Because this app runs 100% client-side, you can configure `@sveltejs/adapter-static` with `export const prerender = true` to deploy the compiled `build/` output directly to **GitHub Pages**, **Netlify**, **Cloudflare Pages**, or **cPanel**.
 
-## 🙏 Open-Source Credits
+## Open-Source Credits
 
 This project relies on the work of the open-source community:
 

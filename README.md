@@ -89,6 +89,6 @@ This project relies on the work of the open-source community:
 - **[fflate](https://www.npmjs.com/package/fflate)** — High-performance client-side ZIP compression (`MIT`)
 - **[SvelteKit](https://svelte.dev/)** & **[Tailwind CSS](https://tailwindcss.com/)** (`MIT`)
 
-## 📄 License
+## License
 
 This project is open-source and available under the [MIT License](LICENSE).

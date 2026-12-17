@@ -259,8 +259,37 @@
 		</p>
 	</header>
 
+	<!-- Drag & Drop Area -->
+	<label
+		ondragover={(e) => {
+			e.preventDefault();
+			isDragging = true;
+		}}
+		ondragleave={() => (isDragging = false)}
+		ondrop={(e) => {
+			e.preventDefault();
+			isDragging = false;
+			handleFiles(e.dataTransfer?.files ?? null);
+		}}
+		class="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed p-10 text-center transition {isDragging
+			? 'border-blue-500 bg-blue-50'
+			: 'border-gray-300 bg-gray-50 hover:border-gray-400 hover:bg-gray-100'}"
+	>
+		<input
+		type="file"
+		accept="image/png, image/jpeg, image/webp, image/avif"
+		multiple
+		class="hidden"
+		onchange={(e) => handleFiles(e.currentTarget.files)}
+		/>
+		<p class="text-base font-semibold text-gray-800">
+			Drag & drop images here, or click to select files
+		</p>
+		<p class="mt-1 text-xs text-gray-500">Supports JPG, PNG, AVIF, and WebP (batch upload supported)</p>
+	</label>
+
 	<!-- Settings Panel -->
-	<div class="mb-6 rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+	<div class="mt-6 rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
 		<div class="grid grid-cols-1 gap-5 sm:grid-cols-12 sm:items-end">
 			<!-- Compression Quality -->
 			<div class="sm:col-span-5">
@@ -270,7 +299,7 @@
 						{#each [65, 80, 90] as preset (preset)}
 							<button
 								type="button"
-                                style="cursor: pointer;"
+								style="cursor: pointer;"
 								onclick={() => (quality = preset)}
 								class="rounded px-1.5 py-0.5 text-xs transition {quality === preset
 									? 'bg-blue-100 font-semibold text-blue-700'
@@ -281,17 +310,17 @@
 						{/each}
 					</div>
 				</div>
-                <div class="flex items-center gap-1">
-                    <input
-                        id="quality"
-                        type="range"
-                        min="1"
-                        max="100"
-                        bind:value={quality}
-                        class="h-2 w-full cursor-pointer appearance-none rounded-lg bg-gray-200 accent-blue-600"
-                    />
-                    <span class="ml-1 font-semibold text-xl text-blue-600 w-9">{quality}%</span>
-                </div>
+				<div class="flex items-center gap-1">
+					<input
+						id="quality"
+						type="range"
+						min="1"
+						max="100"
+						bind:value={quality}
+						class="h-2 w-full cursor-pointer appearance-none rounded-lg bg-gray-200 accent-blue-600"
+					/>
+					<span class="ml-1 font-semibold text-xl text-blue-600 w-9">{quality}%</span>
+				</div>
 			</div>
 
 			<!-- Resize Mode Selector -->
@@ -435,35 +464,6 @@
 			</div>
 		{/if}
 	</div>
-
-	<!-- Drag & Drop Area -->
-	<label
-		ondragover={(e) => {
-			e.preventDefault();
-			isDragging = true;
-		}}
-		ondragleave={() => (isDragging = false)}
-		ondrop={(e) => {
-			e.preventDefault();
-			isDragging = false;
-			handleFiles(e.dataTransfer?.files ?? null);
-		}}
-		class="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed p-10 text-center transition {isDragging
-			? 'border-blue-500 bg-blue-50'
-			: 'border-gray-300 bg-gray-50 hover:border-gray-400 hover:bg-gray-100'}"
-	>
-		<input
-			type="file"
-			accept="image/png, image/jpeg, image/webp, image/avif"
-			multiple
-			class="hidden"
-			onchange={(e) => handleFiles(e.currentTarget.files)}
-		/>
-		<p class="text-base font-semibold text-gray-800">
-			Drag & drop images here, or click to select files
-		</p>
-		<p class="mt-1 text-xs text-gray-500">Supports JPG, PNG, AVIF, and WebP (batch upload supported)</p>
-	</label>
 
 	<!-- Conversion Results List -->
 	{#if items.length > 0}
